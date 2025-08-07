@@ -14,35 +14,45 @@ Turn your phone into a wireless keyboard for your computer. Perfect for presenta
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Prerequisites
+
+**Java Runtime Environment (JRE) is required** - `node-key-sender` uses Java internally to simulate keyboard input.
+
+```bash
+java -version  # Verify Java is installed
+```
+
+If Java is not installed, download it from [Oracle](https://www.oracle.com/java/technologies/javase-jre8-downloads.html) or [OpenJDK](https://openjdk.org/).
+
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Start the Server
+### 3. Start the Server
 
 ```bash
 npm start
 ```
 
-### 3. Expose to Internet
+### 4. Expose to Internet
 
 ```bash
 cloudflared tunnel --url http://localhost:3000
 ```
 
-### 4. Connect Your Phone
+### 5. Connect Your Phone
 
 Open the tunnel URL on your phone and start typing.
 
 ## How It Works
 
 ```
-Phone Browser → WebSocket → Electron App → System Keyboard
+Phone Browser → WebSocket → Electron App → node-key-sender → Java JAR → System Keyboard
 ```
 
-The app compares text differences and simulates the exact keystrokes needed to transform the current text into the new text.
+The app compares text differences and simulates the exact keystrokes needed to transform the current text into the new text. Keyboard simulation is handled by a Java process internally.
 
 ## Usage
 
